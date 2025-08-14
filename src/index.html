@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>প্রজেক্ট বিল ম্যানেজমেন্ট সিস্টেম</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #2c3e50;
+        --secondary: #3498db;
+        --accent: #e74c3c;
+        --light: #ecf0f1;
+        --dark: #2c3e50;
+        --success: #27ae60;
+        --warning: #f39c12;
+        --danger: #e74c3c;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif;
+      }
+
+      body {
+        background-color: #f5f7fa;
+        color: var(--dark);
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+
+      .header {
+        background-color: var(--primary);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 8px 8px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .header h1 {
+        font-size: 1.8rem;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 0.6rem 1.2rem;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+
+      .btn-primary {
+        background-color: var(--secondary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background-color: #2980b9;
+      }
+
+      .btn-danger {
+        background-color: var(--danger);
+        color: white;
+      }
+
+      .btn-danger:hover {
+        background-color: #c0392b;
+      }
+
+      .btn-success {
+        background-color: var(--success);
+        color: white;
+      }
+
+      .btn-success:hover {
+        background-color: #219955;
+      }
+
+      .card {
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+        overflow: hidden;
+      }
+
+      .card-body {
+        padding: 1.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .form-control:focus {
+        border-color: var(--secondary);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0 -0.75rem;
+      }
+
+      .col {
+        flex: 1;
+        padding: 0 0.75rem;
+        min-width: 250px;
+      }
+
+      .table-responsive {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 1rem;
+      }
+
+      th,
+      td {
+        padding: 0.75rem;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+
+      th {
+        background-color: var(--light);
+        font-weight: 600;
+      }
+
+      tr:hover {
+        background-color: rgba(0, 0, 0, 0.02);
+      }
+
+      .text-right {
+        text-align: right;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .add-item-btn {
+        background-color: var(--success);
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-bottom: 1rem;
+      }
+
+      .add-item-btn:hover {
+        background-color: #219955;
+      }
+
+      .remove-item-btn {
+        background-color: var(--danger);
+        color: white;
+        border: none;
+        padding: 0.3rem 0.6rem;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .remove-item-btn:hover {
+        background-color: #c0392b;
+      }
+
+      .summary-card {
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .summary-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px dashed #ddd;
+      }
+
+      .summary-item:last-child {
+        border-bottom: none;
+        font-weight: bold;
+        font-size: 1.1rem;
+      }
+
+      .print-only {
+        display: none;
+      }
+
+      @media print {
+        .no-print {
+          display: none;
+        }
+        .print-only {
+          display: block;
+        }
+        body {
+          background-color: white;
+          font-size: 12pt;
+        }
+        .container {
+          max-width: 100%;
+          margin: 0;
+          padding: 0;
+        }
+        .card {
+          box-shadow: none;
+          border-radius: 0;
+        }
+      }
+
+      /* রেসপনসিভ ডিজাইন */
+      @media (max-width: 768px) {
+        .header {
+          flex-direction: column;
+          text-align: center;
+          gap: 1rem;
+        }
+        .header-actions {
+          justify-content: center;
+        }
+        .col {
+          flex: 100%;
+          margin-bottom: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="header">
+          <h1>প্রজেক্ট বিল ম্যানেজমেন্ট সিস্টেম</h1>
+          <div class="header-actions no-print">
+            <button class="btn btn-primary" id="print-btn">
+              <i class="fas fa-print"></i> প্রিন্ট করুন
+            </button>
+            <button class="btn btn-success" id="save-btn">
+              <i class="fas fa-save"></i> সেভ করুন
+            </button>
+            <button class="btn btn-danger" id="new-btn">
+              <i class="fas fa-file-alt"></i> নতুন বিল
+            </button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="row no-print">
+            <div class="col">
+              <div class="form-group">
+                <label for="bill-no">বিল নম্বর</label>
+                <input
+                  type="text"
+                  id="bill-no"
+                  class="form-control"
+                  placeholder="বিল নম্বর লিখুন"
+                />
+              </div>
+            </div>
+            <div class="col">
+              <div class="form-group">
+                <label for="bill-date">তারিখ</label>
+                <input type="date" id="bill-date" class="form-control" />
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-print">
+            <div class="col">
+              <div class="form-group">
+                <label for="party-name">পার্টির নাম</label>
+                <input
+                  type="text"
+                  id="party-name"
+                  class="form-control"
+                  placeholder="পার্টির নাম লিখুন"
+                />
+              </div>
+            </div>
+            <div class="col">
+              <div class="form-group">
+                <label for="party-address">পার্টির ঠিকানা</label>
+                <input
+                  type="text"
+                  id="party-address"
+                  class="form-control"
+                  placeholder="পার্টির ঠিকানা লিখুন"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="print-only">
+            <h2 style="text-align: center; margin-bottom: 1rem">
+              প্রজেক্ট বিল
+            </h2>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 1rem;
+              "
+            >
+              <div>
+                <p>
+                  <strong>বিল নম্বর:</strong> <span id="print-bill-no"></span>
+                </p>
+                <p>
+                  <strong>তারিখ:</strong> <span id="print-bill-date"></span>
+                </p>
+              </div>
+              <div>
+                <p>
+                  <strong>পার্টির নাম:</strong>
+                  <span id="print-party-name"></span>
+                </p>
+                <p>
+                  <strong>ঠিকানা:</strong>
+                  <span id="print-party-address"></span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-bottom: 1rem">আইটেম তালিকা</h3>
+          <div class="table-responsive">
+            <table id="items-table">
+              <thead>
+                <tr>
+                  <th width="5%">সিরিয়াল</th>
+                  <th width="25%">আইটেম বিবরণ</th>
+                  <th width="10%">পরিমাণ</th>
+                  <th width="10%">একক</th>
+                  <th width="15%">দর</th>
+                  <th width="15%">মূল্য</th>
+                  <th width="10%" class="no-print">অ্যাকশন</th>
+                </tr>
+              </thead>
+              <tbody id="items-tbody">
+                <!-- আইটেমগুলি এখানে যোগ হবে -->
+              </tbody>
+            </table>
+          </div>
+
+          <button class="add-item-btn no-print" id="add-item-btn">
+            <i class="fas fa-plus"></i> আইটেম যোগ করুন
+          </button>
+
+          <div class="row">
+            <div class="col">
+              <div class="summary-card">
+                <h3 style="margin-bottom: 1rem">অতিরিক্ত খরচ</h3>
+                <div class="form-group">
+                  <label for="df-vat">ডিএফ ভ্যাট</label>
+                  <input
+                    type="number"
+                    id="df-vat"
+                    class="form-control"
+                    value="0"
+                    min="0"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="custom-assignment">কাস্টম এসএসমেন্ট</label>
+                  <input
+                    type="number"
+                    id="custom-assignment"
+                    class="form-control"
+                    value="0"
+                    min="0"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="shipping-agent">শিপিং এজেন্ট খরচ</label>
+                  <input
+                    type="number"
+                    id="shipping-agent"
+                    class="form-control"
+                    value="0"
+                    min="0"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="depo-charge">ডিপো খরচ</label>
+                  <input
+                    type="number"
+                    id="depo-charge"
+                    class="form-control"
+                    value="0"
+                    min="0"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="stamp-charge">স্টাম খরচ</label>
+                  <input
+                    type="number"
+                    id="stamp-charge"
+                    class="form-control"
+                    value="0"
+                    min="0"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="scanning-charge">স্কেনিং অফিসার খরচ</label>
+                  <input
+                    type="number"
+                    id="scanning-charge"
+                    class="form-control"
+                    value="0"
+                    min="0"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="summary-card">
+                <h3 style="margin-bottom: 1rem">বিল সারাংশ</h3>
+                <div class="summary-item">
+                  <span>মোট মূল্য:</span>
+                  <span id="subtotal">৳ 0.00</span>
+                </div>
+                <div class="summary-item">
+                  <span>ডিএফ ভ্যাট:</span>
+                  <span id="df-vat-amount">৳ 0.00</span>
+                </div>
+                <div class="summary-item">
+                  <span>কাস্টম এসএসমেন্ট:</span>
+                  <span id="custom-assignment-amount">৳ 0.00</span>
+                </div>
+                <div class="summary-item">
+                  <span>শিপিং এজেন্ট খরচ:</span>
+                  <span id="shipping-agent-amount">৳ 0.00</span>
+                </div>
+                <div class="summary-item">
+                  <span>ডিপো খরচ:</span>
+                  <span id="depo-charge-amount">৳ 0.00</span>
+                </div>
+                <div class="summary-item">
+                  <span>স্টাম খরচ:</span>
+                  <span id="stamp-charge-amount">৳ 0.00</span>
+                </div>
+                <div class="summary-item">
+                  <span>স্কেনিং অফিসার খরচ:</span>
+                  <span id="scanning-charge-amount">৳ 0.00</span>
+                </div>
+                <div class="summary-item">
+                  <span>সর্বমোট:</span>
+                  <span id="total-amount">৳ 0.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group no-print" style="margin-top: 2rem">
+            <label for="notes">নোটস</label>
+            <textarea
+              id="notes"
+              class="form-control"
+              rows="3"
+              placeholder="কোন বিশেষ নোট লিখুন..."
+            ></textarea>
+          </div>
+
+          <div class="print-only" style="margin-top: 2rem">
+            <h3>নোটস</h3>
+            <p id="print-notes"></p>
+
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                margin-top: 3rem;
+              "
+            >
+              <div style="text-align: center">
+                <p>.................................</p>
+                <p>পার্টির স্বাক্ষর</p>
+              </div>
+              <div style="text-align: center">
+                <p>.................................</p>
+                <p>প্রস্তুতকারকের স্বাক্ষর</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // DOM এলিমেন্টস
+      const addItemBtn = document.getElementById("add-item-btn");
+      const itemsTbody = document.getElementById("items-tbody");
+      const printBtn = document.getElementById("print-btn");
+      const saveBtn = document.getElementById("save-btn");
+      const newBtn = document.getElementById("new-btn");
+
+      // বিল সারাংশ এলিমেন্টস
+      const subtotalElement = document.getElementById("subtotal");
+      const dfVatAmountElement = document.getElementById("df-vat-amount");
+      const customAssignmentAmountElement = document.getElementById(
+        "custom-assignment-amount"
+      );
+      const shippingAgentAmountElement = document.getElementById(
+        "shipping-agent-amount"
+      );
+      const depoChargeAmountElement =
+        document.getElementById("depo-charge-amount");
+      const stampChargeAmountElement = document.getElementById(
+        "stamp-charge-amount"
+      );
+      const scanningChargeAmountElement = document.getElementById(
+        "scanning-charge-amount"
+      );
+      const totalAmountElement = document.getElementById("total-amount");
+
+      // অতিরিক্ত খরচ ইনপুট
+      const dfVatInput = document.getElementById("df-vat");
+      const customAssignmentInput =
+        document.getElementById("custom-assignment");
+      const shippingAgentInput = document.getElementById("shipping-agent");
+      const depoChargeInput = document.getElementById("depo-charge");
+      const stampChargeInput = document.getElementById("stamp-charge");
+      const scanningChargeInput = document.getElementById("scanning-charge");
+
+      // বিল তথ্য
+      const billNoInput = document.getElementById("bill-no");
+      const billDateInput = document.getElementById("bill-date");
+      const partyNameInput = document.getElementById("party-name");
+      const partyAddressInput = document.getElementById("party-address");
+      const notesInput = document.getElementById("notes");
+
+      // প্রিন্ট এলিমেন্টস
+      const printBillNo = document.getElementById("print-bill-no");
+      const printBillDate = document.getElementById("print-bill-date");
+      const printPartyName = document.getElementById("print-party-name");
+      const printPartyAddress = document.getElementById("print-party-address");
+      const printNotes = document.getElementById("print-notes");
+
+      // ভ্যারিয়েবলস
+      let items = [];
+      let serialNo = 1;
+
+      // তারিখ সেট করুন (আজকের তারিখ)
+      if (billDateInput) {
+        const today = new Date();
+        const formattedDate = today.toISOString().substr(0, 10);
+        billDateInput.value = formattedDate;
+      }
+
+      // ইভেন্ট লিসেনারস
+      document.addEventListener("DOMContentLoaded", () => {
+        // নতুন আইটেম যোগ করুন
+        addItemBtn.addEventListener("click", addNewItem);
+
+        // প্রিন্ট বিল
+        printBtn.addEventListener("click", printBill);
+
+        // বিল সেভ করুন
+        saveBtn.addEventListener("click", saveBill);
+
+        // নতুন বিল তৈরি করুন
+        newBtn.addEventListener("click", newBill);
+
+        // অতিরিক্ত খরচ পরিবর্তন হলে
+        dfVatInput.addEventListener("input", calculateTotal);
+        customAssignmentInput.addEventListener("input", calculateTotal);
+        shippingAgentInput.addEventListener("input", calculateTotal);
+        depoChargeInput.addEventListener("input", calculateTotal);
+        stampChargeInput.addEventListener("input", calculateTotal);
+        scanningChargeInput.addEventListener("input", calculateTotal);
+
+        // প্রথম আইটেম যোগ করুন
+        addNewItem();
+      });
+
+      // নতুন আইটেম যোগ করুন
+      function addNewItem() {
+        const newItem = {
+          id: Date.now(),
+          serial: serialNo,
+          description: "",
+          quantity: 1,
+          unit: "পিস",
+          rate: 0,
+          amount: 0,
+        };
+
+        items.push(newItem);
+        serialNo++;
+        renderItems();
+
+        // সর্বশেষ যোগকৃত আইটেমের বিবরণ ফিল্ডে ফোকাস করুন
+        const lastItem = items[items.length - 1];
+        const descriptionInput = document.querySelector(
+          `[data-id="${lastItem.id}"] .item-description`
+        );
+        if (descriptionInput) {
+          descriptionInput.focus();
+        }
+      }
+
+      // আইটেম মুছুন
+      function removeItem(id) {
+        items = items.filter((item) => item.id !== id);
+
+        // সিরিয়াল নম্বর পুনরায় সাজান
+        serialNo = 1;
+        items.forEach((item) => {
+          item.serial = serialNo;
+          serialNo++;
+        });
+
+        renderItems();
+        calculateTotal();
+      }
+
+      // আইটেম রেন্ডার করুন
+      function renderItems() {
+        itemsTbody.innerHTML = "";
+
+        items.forEach((item) => {
+          const tr = document.createElement("tr");
+          tr.setAttribute("data-id", item.id);
+          tr.innerHTML = `
+                    <td>${item.serial}</td>
+                    <td><input type="text" class="form-control item-description" value="${
+                      item.description
+                    }" data-field="description"></td>
+                    <td><input type="number" class="form-control item-quantity" value="${
+                      item.quantity
+                    }" min="1" data-field="quantity"></td>
+                    <td>
+                        <select class="form-control item-unit" data-field="unit">
+                            <option value="পিস" ${
+                              item.unit === "পিস" ? "selected" : ""
+                            }>পিস</option>
+                            <option value="কেজি" ${
+                              item.unit === "কেজি" ? "selected" : ""
+                            }>কেজি</option>
+                            <option value="লিটার" ${
+                              item.unit === "লিটার" ? "selected" : ""
+                            }>লিটার</option>
+                            <option value="মিটার" ${
+                              item.unit === "মিটার" ? "selected" : ""
+                            }>মিটার</option>
+                            <option value="বস্তা" ${
+                              item.unit === "বস্তা" ? "selected" : ""
+                            }>বস্তা</option>
+                            <option value="রিম" ${
+                              item.unit === "রিম" ? "selected" : ""
+                            }>রিম</option>
+                        </select>
+                    </td>
+                    <td><input type="number" class="form-control item-rate" value="${
+                      item.rate
+                    }" min="0" data-field="rate"></td>
+                    <td class="item-amount">৳ ${item.amount.toFixed(2)}</td>
+                    <td class="no-print"><button class="remove-item-btn" onclick="removeItem(${
+                      item.id
+                    })"><i class="fas fa-trash"></i></button></td>
+                `;
+
+          itemsTbody.appendChild(tr);
+
+          // আইটেম ইনপুটে ইভেন্ট লিসেনার যোগ করুন
+          const inputs = tr.querySelectorAll("input, select");
+          inputs.forEach((input) => {
+            input.addEventListener("input", () =>
+              updateItem(item.id, input.dataset.field, input.value)
+            );
+          });
+        });
+
+        calculateTotal();
+      }
+
+      // আইটেম আপডেট করুন
+      function updateItem(id, field, value) {
+        const item = items.find((item) => item.id === id);
+        if (!item) return;
+
+        if (field === "description") {
+          item.description = value;
+        } else if (field === "quantity") {
+          item.quantity = parseFloat(value) || 0;
+        } else if (field === "unit") {
+          item.unit = value;
+        } else if (field === "rate") {
+          item.rate = parseFloat(value) || 0;
+        }
+
+        // পরিমাণ গণনা করুন
+        item.amount = item.quantity * item.rate;
+
+        // পরিমাণ আপডেট করুন
+        const tr = document.querySelector(`[data-id="${id}"]`);
+        if (tr) {
+          const amountCell = tr.querySelector(".item-amount");
+          if (amountCell) {
+            amountCell.textContent = `৳ ${item.amount.toFixed(2)}`;
+          }
+        }
+
+        calculateTotal();
+      }
+
+      // মোট গণনা করুন
+      function calculateTotal() {
+        // সাবটোটাল গণনা করুন
+        const subtotal = items.reduce((sum, item) => sum + item.amount, 0);
+        subtotalElement.textContent = `৳ ${subtotal.toFixed(2)}`;
+
+        // অতিরিক্ত খরচ সংগ্রহ করুন
+        const dfVat = parseFloat(dfVatInput.value) || 0;
+        const customAssignment = parseFloat(customAssignmentInput.value) || 0;
+        const shippingAgent = parseFloat(shippingAgentInput.value) || 0;
+        const depoCharge = parseFloat(depoChargeInput.value) || 0;
+        const stampCharge = parseFloat(stampChargeInput.value) || 0;
+        const scanningCharge = parseFloat(scanningChargeInput.value) || 0;
+
+        // অতিরিক্ত খরচ প্রদর্শন করুন
+        dfVatAmountElement.textContent = `৳ ${dfVat.toFixed(2)}`;
+        customAssignmentAmountElement.textContent = `৳ ${customAssignment.toFixed(
+          2
+        )}`;
+        shippingAgentAmountElement.textContent = `৳ ${shippingAgent.toFixed(
+          2
+        )}`;
+        depoChargeAmountElement.textContent = `৳ ${depoCharge.toFixed(2)}`;
+        stampChargeAmountElement.textContent = `৳ ${stampCharge.toFixed(2)}`;
+        scanningChargeAmountElement.textContent = `৳ ${scanningCharge.toFixed(
+          2
+        )}`;
+
+        // সর্বমোট গণনা করুন
+        const total =
+          subtotal +
+          dfVat +
+          customAssignment +
+          shippingAgent +
+          depoCharge +
+          stampCharge +
+          scanningCharge;
+        totalAmountElement.textContent = `৳ ${total.toFixed(2)}`;
+      }
+
+      // বিল প্রিন্ট করুন
+      function printBill() {
+        // প্রিন্ট ভিউ আপডেট করুন
+        printBillNo.textContent = billNoInput.value || "N/A";
+        printBillDate.textContent = formatDate(billDateInput.value);
+        printPartyName.textContent = partyNameInput.value || "N/A";
+        printPartyAddress.textContent = partyAddressInput.value || "N/A";
+        printNotes.textContent = notesInput.value || "কোন নোট নেই";
+
+        // প্রিন্ট ডায়ালগ খুলুন
+        window.print();
+      }
+
+      // তারিখ ফরম্যাট করুন
+      function formatDate(dateString) {
+        if (!dateString) return "N/A";
+
+        const date = new Date(dateString);
+        const day = date.getDate();
+        const month = date.getMonth() + 1;
+        const year = date.getFullYear();
+
+        return `${day}/${month}/${year}`;
+      }
+
+      // বিল সেভ করুন
+      function saveBill() {
+        const billData = {
+          billNo: billNoInput.value,
+          billDate: billDateInput.value,
+          partyName: partyNameInput.value,
+          partyAddress: partyAddressInput.value,
+          items: [...items],
+          charges: {
+            dfVat: parseFloat(dfVatInput.value) || 0,
+            customAssignment: parseFloat(customAssignmentInput.value) || 0,
+            shippingAgent: parseFloat(shippingAgentInput.value) || 0,
+            depoCharge: parseFloat(depoChargeInput.value) || 0,
+            stampCharge: parseFloat(stampChargeInput.value) || 0,
+            scanningCharge: parseFloat(scanningChargeInput.value) || 0,
+          },
+          notes: notesInput.value,
+          total:
+            parseFloat(totalAmountElement.textContent.replace(/[^\d.]/g, "")) ||
+            0,
+        };
+
+        // এখানে আপনি বিল ডেটা সেভ করার লজিক যোগ করতে পারেন
+        // যেমন: localStorage, ডাটাবেস API কল, ইত্যাদি
+        localStorage.setItem("lastBill", JSON.stringify(billData));
+
+        alert("বিল সফলভাবে সেভ করা হয়েছে!");
+      }
+
+      // নতুন বিল তৈরি করুন
+      function newBill() {
+        if (
+          confirm(
+            "আপনি কি নিশ্চিত নতুন বিল তৈরি করতে চান? বর্তমান বিলের তথ্য মুছে যাবে।"
+          )
+        ) {
+          // ফর্ম রিসেট করুন
+          billNoInput.value = "";
+          billDateInput.value = new Date().toISOString().substr(0, 10);
+          partyNameInput.value = "";
+          partyAddressInput.value = "";
+          notesInput.value = "";
+
+          // আইটেম রিসেট করুন
+          items = [];
+          serialNo = 1;
+          addNewItem();
+
+          // খরচ রিসেট করুন
+          dfVatInput.value = "0";
+          customAssignmentInput.value = "0";
+          shippingAgentInput.value = "0";
+          depoChargeInput.value = "0";
+          stampChargeInput.value = "0";
+          scanningChargeInput.value = "0";
+
+          // টোটাল রিক্যালকুলেট করুন
+          calculateTotal();
+        }
+      }
+
+      // পেইজ লোড হলে শেষ সেভ করা বিল লোড করুন
+      window.addEventListener("load", () => {
+        const lastBill = localStorage.getItem("lastBill");
+        if (lastBill) {
+          const billData = JSON.parse(lastBill);
+
+          // বিল তথ্য সেট করুন
+          billNoInput.value = billData.billNo || "";
+          billDateInput.value =
+            billData.billDate || new Date().toISOString().substr(0, 10);
+          partyNameInput.value = billData.partyName || "";
+          partyAddressInput.value = billData.partyAddress || "";
+          notesInput.value = billData.notes || "";
+
+          // আইটেম সেট করুন
+          items = billData.items || [];
+          if (items.length === 0) {
+            addNewItem();
+          } else {
+            serialNo = items.length + 1;
+            renderItems();
+          }
+
+          // খরচ সেট করুন
+          dfVatInput.value = billData.charges.dfVat || "0";
+          customAssignmentInput.value =
+            billData.charges.customAssignment || "0";
+          shippingAgentInput.value = billData.charges.shippingAgent || "0";
+          depoChargeInput.value = billData.charges.depoCharge || "0";
+          stampChargeInput.value = billData.charges.stampCharge || "0";
+          scanningChargeInput.value = billData.charges.scanningCharge || "0";
+
+          // টোটাল রিক্যালকুলেট করুন
+          calculateTotal();
+        }
+      });
+    </script>
+  </body>
+</html>
